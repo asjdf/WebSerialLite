@@ -157,6 +157,10 @@
         .float-right {
             float: right;
         }
+		.btn-active {
+			background-color: #0078d7 !important;
+			color: #ffffff !important;
+		}
     </style>
 </head>
 
@@ -173,7 +177,7 @@
                         </path>
                     </svg>
                 </button>
-                <button class="rounded shadow" onclick="enableFlowLock=!enableFlowLock">
+               <button class="rounded shadow" onclick="enableFlowLock=!enableFlowLock; this.classList.toggle('btn-active', enableFlowLock)">
                     <svg viewBox="64 64 896 896" focusable="false" data-icon="lock" width="1em" height="1em"
                         fill="currentColor" aria-hidden="true">
                         <path
@@ -181,7 +185,7 @@
                         </path>
                     </svg>
                 </button>
-                <button class="rounded shadow" onclick="enableTimestamp=!enableTimestamp">
+                <button class="rounded shadow" onclick="enableTimestamp=!enableTimestamp; this.classList.toggle('btn-active', enableTimestamp)">
                     <svg viewBox="64 64 896 896" focusable="false" data-icon="clock-circle" width="1em" height="1em"
                         fill="currentColor" aria-hidden="true">
                         <path
@@ -286,6 +290,8 @@
             textArea.scrollTop = textArea.scrollHeight;
         }
     }
+
+
 
     function terminalClean() {
         textArea.value = "";
